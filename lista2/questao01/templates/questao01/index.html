@@ -1,0 +1,53 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Questão 01 - Comentários Assincronos</title>
+    <link rel="stylesheet" href="{% static 'questao01/css/styles.css' %}">
+    <script src="https://unpkg.com/htmx.org@2.0.4/dist/htmx.min.js" defer></script>
+</head>
+<body>
+    <main class="page">
+        <header class="page-header">
+            <h1>Batepapo da Uol da Shopee</h1>
+        </header>
+
+        <section class="posts">
+            {% for item in postagens %}
+                <article class="post">
+                    <h2>{{ item.postagem.titulo }}</h2>
+                    <p class="post-content">{{ item.postagem.conteudo }}</p>
+
+                    <div id="comentarios-area-{{ item.id }}">
+                        {% include 'questao01/comentarios.html' with item=item %}
+                    </div>
+
+                    <form
+                        class="comment-form"
+                        method="post"
+                        hx-post="{% url 'questao01:adicionar_comentario' item.id %}"
+                        hx-target="#comentarios-area-{{ item.id }}"
+                        hx-swap="innerHTML"
+                    >
+                        {% csrf_token %}
+                        <div class="field">
+                            <label for="autor-{{ item.id }}">Autor</label>
+                            <input id="autor-{{ item.id }}" name="autor" type="text">
+                        </div>
+
+                        <div class="field">
+                            <label for="conteudo-{{ item.id }}">Comentário</label>
+                            <textarea id="conteudo-{{ item.id }}" name="conteudo" rows="3"></textarea>
+                        </div>
+
+                        <button type="submit">Enviar comentário</button>
+                        <p class="form-message" id="mensagem-postagem-{{ item.id }}"></p>
+                    </form>
+                </article>
+            {% endfor %}
+        </section>
+    </main>
+</body>
+</html>

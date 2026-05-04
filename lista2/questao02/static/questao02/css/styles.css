@@ -1,0 +1,143 @@
+:root {
+    font-family: Arial, Helvetica, sans-serif;
+    color: #1f2933;
+    background: #eef6f8;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+}
+
+.page {
+    width: min(900px, calc(100% - 32px));
+    min-height: 100vh;
+    margin: 0 auto;
+    display: grid;
+    place-items: center;
+    padding: 32px 0;
+}
+
+.weather-box {
+    width: 100%;
+    background: #ffffff;
+    border: 1px solid #d8e4e8;
+    border-radius: 8px;
+    padding: 28px;
+    box-shadow: 0 12px 28px rgba(31, 41, 51, 0.1);
+}
+
+h1,
+h2,
+p {
+    margin-top: 0;
+}
+
+h1 {
+    margin-bottom: 8px;
+    font-size: 2rem;
+}
+
+.weather-box > p {
+    color: #5f6c72;
+}
+
+.search-form {
+    display: grid;
+    gap: 8px;
+    margin-top: 24px;
+}
+
+label {
+    font-weight: 700;
+}
+
+.search-row {
+    display: flex;
+    gap: 10px;
+}
+
+input {
+    flex: 1;
+    border: 1px solid #b9c7cc;
+    border-radius: 8px;
+    padding: 12px;
+    font: inherit;
+}
+
+button {
+    border: 0;
+    border-radius: 8px;
+    padding: 12px 18px;
+    background: #2563eb;
+    color: #ffffff;
+    font: inherit;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #1d4ed8;
+}
+
+.forecast {
+    margin-top: 28px;
+    border-top: 1px solid #e2e8f0;
+    padding-top: 22px;
+}
+
+.forecast-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+}
+
+.forecast-card {
+    border: 1px solid #d8e4e8;
+    border-radius: 8px;
+    padding: 16px;
+    background: #f8fbfc;
+}
+
+.label {
+    display: block;
+    margin-bottom: 8px;
+    color: #5f6c72;
+    font-size: 0.9rem;
+}
+
+.forecast-card strong {
+    font-size: 1.4rem;
+}
+
+.empty-message {
+    margin-bottom: 0;
+    color: #5f6c72;
+}
+
+.error-message {
+    margin-bottom: 0;
+    border-left: 4px solid #dc2626;
+    background: #fef2f2;
+    color: #991b1b;
+    border-radius: 8px;
+    padding: 12px 14px;
+    font-weight: 700;
+}
+
+@media (max-width: 640px) {
+    .search-row {
+        display: grid;
+    }
+
+    button {
+        width: 100%;
+    }
+
+    .forecast-grid {
+        grid-template-columns: 1fr;
+    }
+}

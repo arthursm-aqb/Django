@@ -1,0 +1,24 @@
+{% if erro %}
+    <p class="error-message">{{ erro }}</p>
+{% else %}
+    <table class="result-table">
+        <thead>
+            <tr>
+                <th>Origem</th>
+                <th>Destino</th>
+                <th>Distância</th>
+                <th>Custo por km</th>
+                <th>Frete estimado</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>{{ resultado.origem }}</td>
+                <td>{{ resultado.destino }}</td>
+                <td>{{ resultado.distancia }} km</td>
+                <td>R$ {{ resultado.custo_km|floatformat:2 }}</td>
+                <td>R$ {{ resultado.valor|floatformat:2 }}</td>
+            </tr>
+        </tbody>
+    </table>
+{% endif %}

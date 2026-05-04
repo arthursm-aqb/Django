@@ -1,0 +1,19 @@
+{% if erro %}
+    <p class="error-message">{{ erro }}</p>
+{% else %}
+    <h2>Previsao para {{ cidade.nome }}</h2>
+    <div class="forecast-grid">
+        <div class="forecast-card">
+            <span class="label">Temperatura</span>
+            <strong>{{ cidade.temperatura }} °C</strong>
+        </div>
+        <div class="forecast-card">
+            <span class="label">Clima</span>
+            <strong>{{ cidade.clima }}</strong>
+        </div>
+        <div class="forecast-card">
+            <span class="label">Vento</span>
+            <strong>{{ cidade.vento }}</strong>
+        </div>
+    </div>
+{% endif %}

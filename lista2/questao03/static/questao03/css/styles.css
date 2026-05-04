@@ -1,0 +1,137 @@
+:root {
+    font-family: Arial, Helvetica, sans-serif;
+    color: #1f2933;
+    background: #eef2f7;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+}
+
+.page {
+    width: min(960px, calc(100% - 32px));
+    min-height: 100vh;
+    margin: 0 auto;
+    display: grid;
+    place-items: center;
+    padding: 32px 0;
+}
+
+.freight-box {
+    width: 100%;
+    background: #ffffff;
+    border: 1px solid #d8dee8;
+    border-radius: 8px;
+    padding: 28px;
+    box-shadow: 0 12px 28px rgba(31, 41, 51, 0.1);
+}
+
+h1,
+p {
+    margin-top: 0;
+}
+
+h1 {
+    margin-bottom: 8px;
+    font-size: 2rem;
+}
+
+.freight-box > p {
+    color: #5f6c72;
+}
+
+.freight-form {
+    display: grid;
+    grid-template-columns: 1fr 1fr auto;
+    gap: 14px;
+    align-items: end;
+    margin-top: 24px;
+}
+
+.field {
+    display: grid;
+    gap: 6px;
+}
+
+label {
+    font-weight: 700;
+}
+
+select {
+    width: 100%;
+    border: 1px solid #b9c7cc;
+    border-radius: 8px;
+    padding: 12px;
+    background: #ffffff;
+    font: inherit;
+}
+
+button {
+    border: 0;
+    border-radius: 8px;
+    padding: 12px 18px;
+    background: #2563eb;
+    color: #ffffff;
+    font: inherit;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #1d4ed8;
+}
+
+.result-area {
+    margin-top: 28px;
+    border-top: 1px solid #e2e8f0;
+    padding-top: 22px;
+}
+
+.empty-message {
+    margin-bottom: 0;
+    color: #5f6c72;
+}
+
+.error-message {
+    margin-bottom: 0;
+    border-left: 4px solid #dc2626;
+    background: #fef2f2;
+    color: #991b1b;
+    border-radius: 8px;
+    padding: 12px 14px;
+    font-weight: 700;
+}
+
+.result-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.result-table th,
+.result-table td {
+    border: 1px solid #d8dee8;
+    padding: 12px;
+    text-align: left;
+}
+
+.result-table th {
+    background: #f1f5f9;
+}
+
+@media (max-width: 760px) {
+    .freight-form {
+        grid-template-columns: 1fr;
+    }
+
+    button {
+        width: 100%;
+    }
+
+    .result-area {
+        overflow-x: auto;
+    }
+}

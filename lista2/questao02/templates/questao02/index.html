@@ -1,0 +1,43 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Questao 02 - Previsão do Tempo</title>
+    <link rel="stylesheet" href="{% static 'questao02/css/styles.css' %}">
+    <script src="https://unpkg.com/htmx.org@2.0.4/dist/htmx.min.js" defer></script>
+</head>
+<body>
+    <main class="page">
+        <section class="weather-box">
+            <h1>Previsão do tempo</h1>
+            <p>Digite o nome da cidade para consultar a previsão.</p>
+
+            <form
+                class="search-form"
+                method="get"
+                hx-get="{% url 'questao02:exibir_tempo' %}"
+                hx-target="#forecast"
+                hx-swap="innerHTML"
+            >
+                {% csrf_token %}
+                <label for="cidade">Cidade</label>
+                <div class="search-row">
+                    <input
+                        id="cidade"
+                        name="cidade"
+                        type="text"
+                        placeholder="Ex: Fortaleza"
+                    >
+                    <button type="submit">Previsão do tempo</button>
+                </div>
+            </form>
+
+            <section class="forecast" id="forecast">
+                <p class="empty-message">Nenhuma cidade pesquisada ainda.</p>
+            </section>
+        </section>
+    </main>
+</body>
+</html>

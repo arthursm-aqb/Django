@@ -1,0 +1,54 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Questao 03 - Calculadora de Fretes</title>
+    <link rel="stylesheet" href="{% static 'questao03/css/styles.css' %}">
+    <script src="https://unpkg.com/htmx.org@2.0.4/dist/htmx.min.js" defer></script>
+</head>
+<body>
+    <main class="page">
+        <section class="freight-box">
+            <h1>Calculadora de fretes</h1>
+            <p>Escolha a origem e o destino para calcular uma estimativa de frete.</p>
+
+            <form
+                class="freight-form"
+                method="get"
+                hx-get="{% url 'questao03:calcular_frete' %}"
+                hx-target="#resultado"
+                hx-swap="innerHTML"
+            >
+                {% csrf_token %}
+                <div class="field">
+                    <label for="origem">Origem</label>
+                    <select id="origem" name="origem">
+                        <option value="">Selecione</option>
+                        {% for cidade in cidades %}
+                            <option value="{{ cidade }}">{{ cidade }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+
+                <div class="field">
+                    <label for="destino">Destino</label>
+                    <select id="destino" name="destino">
+                        <option value="">Selecione</option>
+                        {% for cidade in cidades %}
+                            <option value="{{ cidade }}">{{ cidade }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+
+                <button type="submit">Calcular frete</button>
+            </form>
+
+            <section class="result-area" id="resultado">
+                <p class="empty-message">O resultado do frete aparecerá aqui.</p>
+            </section>
+        </section>
+    </main>
+</body>
+</html>

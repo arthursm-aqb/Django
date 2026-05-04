@@ -1,0 +1,21 @@
+<section class="comments-section">
+    <h3>Comentários</h3>
+    <ul class="comments-list" id="comentarios-postagem-{{ item.id }}">
+        {% for comentario in item.postagem.comentarios %}
+            <li class="comment-item">
+                <strong>{{ comentario.autor }}</strong>
+                <p>{{ comentario.conteudo }}</p>
+            </li>
+        {% empty %}
+            <li class="empty-comment">Ainda não há comentários.</li>
+        {% endfor %}
+    </ul>
+</section>
+
+{% if mensagem %}
+    <p
+        class="form-message{% if erro %} error{% endif %}"
+        id="mensagem-postagem-{{ item.id }}"
+        hx-swap-oob="outerHTML"
+    >{{ mensagem }}</p>
+{% endif %}
